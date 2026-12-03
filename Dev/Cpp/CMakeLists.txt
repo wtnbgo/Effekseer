@@ -163,6 +163,11 @@ if(BUILD_WEBGPU)
   set_property(TARGET EffekseerRendererWebGPU PROPERTY FOLDER Libraries)
 endif()
 
+if(BUILD_SDLGPU)
+  add_subdirectory(EffekseerRendererSDLGPU)
+  set_property(TARGET EffekseerRendererSDLGPU PROPERTY FOLDER Libraries)
+endif()
+
 if(USE_OPENAL)
   add_subdirectory(EffekseerSoundAL)
   set_property(TARGET EffekseerSoundAL PROPERTY FOLDER Libraries)
