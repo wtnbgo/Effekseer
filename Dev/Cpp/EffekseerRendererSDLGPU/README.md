@@ -49,16 +49,18 @@ with `EffekseerRendererSDLGPU::FlushUploads`. Textures owned by the application 
 ## Shaders
 
 The built-in shaders are the DX11 HLSL (`EffekseerRendererDX11/.../Shader/*.fx`) compiled to
-SPIR-V and DXIL with the resource bindings SDL_GPU expects. The generated headers in
+SPIR-V and DXIL with the resource bindings SDL_GPU expects, plus MSL converted from that SPIR-V. The generated headers in
 `EffekseerRendererSDLGPU/ShaderHeader/` are committed; regenerate them with
 
 ```
 python EffekseerRendererSDLGPU/compile.py
 ```
 
-which needs `dxc` and `spirv-cross` (Vulkan SDK; `VULKAN_SDK` or `PATH`). The format is chosen
-at run time from `SDL_GetGPUShaderFormats` (Vulkan: SPIR-V, Direct3D 12: DXIL). Metal (MSL) is
-not provided.
+which needs `dxc` and `spirv-cross` (Vulkan SDK; `VULKAN_SDK` or `PATH`). Where `dxc` is not
+available (macOS), `python EffekseerRendererSDLGPU/compile.py --msl-only` keeps the SPIR-V / DXIL
+already in the headers and regenerates only the MSL from that SPIR-V (needs `spirv-cross`).
+The format is chosen at run time from `SDL_GetGPUShaderFormats` (Vulkan: SPIR-V,
+Direct3D 12: DXIL, Metal: MSL source compiled by the driver, entry point `main0`).
 
 ## Not supported
 

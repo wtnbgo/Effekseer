@@ -121,6 +121,8 @@ struct ShaderStageCode
 	size_t SPIRVSize = 0;
 	const uint8_t* DXIL = nullptr;
 	size_t DXILSize = 0;
+	const uint8_t* MSL = nullptr; //!< MSL source text (not null-terminated), entry point main0
+	size_t MSLSize = 0;
 	uint32_t NumSamplers = 0;
 	uint32_t NumUniformBuffers = 0;
 };

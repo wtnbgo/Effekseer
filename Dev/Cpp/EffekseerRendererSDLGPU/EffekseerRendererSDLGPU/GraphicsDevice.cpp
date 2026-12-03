@@ -389,6 +389,14 @@ static SDL_GPUShader* CreateStage(SDL_GPUDevice* device, const ShaderStageCode& 
 		info.code = code.DXIL;
 		info.code_size = code.DXILSize;
 	}
+	else if ((formats & SDL_GPU_SHADERFORMAT_MSL) && code.MSL != nullptr)
+	{
+		info.format = SDL_GPU_SHADERFORMAT_MSL;
+		info.code = code.MSL;
+		info.code_size = code.MSLSize;
+		// spirv-cross renames the entry point of MSL to main0
+		info.entrypoint = "main0";
+	}
 	else
 	{
 		return nullptr;

@@ -36,7 +36,14 @@ namespace EffekseerRendererSDLGPU
 {
 
 #define EFK_SDLGPU_SHADER(name) \
-	Backend::ShaderStageCode{g_##name##_spirv, sizeof(g_##name##_spirv), g_##name##_dxil, sizeof(g_##name##_dxil), g_##name##_num_samplers, g_##name##_num_uniform_buffers}
+	Backend::ShaderStageCode{g_##name##_spirv,                       \
+							 sizeof(g_##name##_spirv),               \
+							 g_##name##_dxil,                        \
+							 sizeof(g_##name##_dxil),                \
+							 g_##name##_msl,                         \
+							 sizeof(g_##name##_msl),                 \
+							 g_##name##_num_samplers,                \
+							 g_##name##_num_uniform_buffers}
 
 const FixedShader& GetFixedShader()
 {
