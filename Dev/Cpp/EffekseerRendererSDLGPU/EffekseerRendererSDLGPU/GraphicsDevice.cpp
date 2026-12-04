@@ -436,7 +436,7 @@ void GraphicsDevice::QueueBufferUpload(Buffer* target, SDL_GPUBuffer* buffer, co
 {
 	PendingBufferUpload u;
 	u.Target = target;
-	u.Buffer = buffer;
+	u.GpuBuffer = buffer;
 	u.Offset = offset;
 	u.Size = size;
 	u.StagingOffset = static_cast<uint32_t>(staging_.size());
@@ -453,7 +453,7 @@ void GraphicsDevice::QueueTextureUpload(Texture* target, SDL_GPUTexture* texture
 
 	PendingTextureUpload u;
 	u.Target = target;
-	u.Texture = texture;
+	u.GpuTexture = texture;
 	u.MipLevel = mipLevel;
 	u.Width = width;
 	u.Height = height;
@@ -522,7 +522,7 @@ void GraphicsDevice::FlushUploads(SDL_GPUCommandBuffer* commandBuffer)
 				src.transfer_buffer = transferBuffer_;
 				src.offset = u.StagingOffset;
 				SDL_GPUTextureRegion dst = {};
-				dst.texture = u.Texture;
+				dst.texture = u.GpuTexture;
 				dst.mip_level = u.MipLevel;
 				dst.w = u.Width;
 				dst.h = u.Height;
@@ -535,7 +535,7 @@ void GraphicsDevice::FlushUploads(SDL_GPUCommandBuffer* commandBuffer)
 				src.transfer_buffer = transferBuffer_;
 				src.offset = u.StagingOffset;
 				SDL_GPUBufferRegion dst = {};
-				dst.buffer = u.Buffer;
+				dst.buffer = u.GpuBuffer;
 				dst.offset = u.Offset;
 				dst.size = u.Size;
 				SDL_UploadToGPUBuffer(pass, &src, &dst, u.Cycle);

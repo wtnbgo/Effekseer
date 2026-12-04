@@ -158,7 +158,7 @@ class GraphicsDevice : public Effekseer::Backend::GraphicsDevice
 	struct PendingBufferUpload
 	{
 		Buffer* Target;
-		SDL_GPUBuffer* Buffer;
+		SDL_GPUBuffer* GpuBuffer;
 		uint32_t Offset;
 		uint32_t Size;
 		uint32_t StagingOffset;
@@ -168,7 +168,7 @@ class GraphicsDevice : public Effekseer::Backend::GraphicsDevice
 	struct PendingTextureUpload
 	{
 		Texture* Target;
-		SDL_GPUTexture* Texture;
+		SDL_GPUTexture* GpuTexture;
 		uint32_t MipLevel;
 		uint32_t Width;
 		uint32_t Height;
